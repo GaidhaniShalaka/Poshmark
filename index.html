@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalaka Gaidhani — Sr. Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pm-coral: #E8474C;
+  --pm-coral-light: #FF6B6F;
+  --pm-coral-dark: #C03034;
+  --pm-pink: #FFE8E8;
+  --pm-blush: #FFF0EE;
+  --cream: #FDFAF7;
+  --warm-white: #FFFFFF;
+  --charcoal: #1C1C1E;
+  --graphite: #3A3A3C;
+  --slate: #6B6B70;
+  --silver: #AEAEB2;
+  --border: #E8E0DC;
+  --border-strong: #D4C8C4;
+  --accent-gold: #C9965A;
+  --accent-green: #34A853;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ---- Cursor ---- */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--pm-coral);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s, background 0.25s;
+}
+.cursor-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--pm-coral);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0.5;
+  transition: width 0.25s, height 0.25s, opacity 0.25s;
+}
+
+/* ---- Marquee strip ---- */
+.marquee-strip {
+  background: var(--pm-coral);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+}
+.marquee-inner {
+  display: inline-flex;
+  gap: 0;
+  animation: marqueeScroll 22s linear infinite;
+}
+.marquee-inner span { padding: 0 32px; }
+.marquee-inner .dot { color: rgba(255,255,255,0.5); }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- Nav ---- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253,250,247,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 60px;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: 0.02em;
+}
+.nav-logo em {
+  color: var(--pm-coral);
+  font-style: italic;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--pm-coral); }
+.nav-cta {
+  background: var(--pm-coral);
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--pm-coral-dark) !important; color: white !important; }
+
+/* ====== HERO ====== */
+.hero {
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--warm-white);
+  padding: 80px 70px 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--pm-coral), transparent);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pm-coral);
+  margin-bottom: 28px;
+  animation: fadeSlideUp 0.7s ease both;
+}
+.hero-tag::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--pm-coral);
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+  animation: fadeSlideUp 0.7s 0.08s ease both;
+}
+.hero-name-italic {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--pm-coral);
+  line-height: 1.05;
+  margin-bottom: 32px;
+  animation: fadeSlideUp 0.7s 0.14s ease both;
+}
+
+.hero-desc {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--slate);
+  max-width: 420px;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 0.7s 0.2s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeSlideUp 0.7s 0.26s ease both;
+}
+
+.btn-filled {
+  display: inline-block;
+  background: var(--pm-coral);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(232,71,76,0.25);
+}
+.btn-filled:hover {
+  background: var(--pm-coral-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(232,71,76,0.35);
+}
+
+.btn-ghost {
+  display: inline-block;
+  border: 1.5px solid var(--border-strong);
+  color: var(--graphite);
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--pm-coral); color: var(--pm-coral); }
+
+/* Impact numbers strip */
+.hero-impact {
+  display: flex;
+  gap: 0;
+  margin-top: 52px;
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  animation: fadeSlideUp 0.7s 0.32s ease both;
+}
+
+.impact-item {
+  flex: 1;
+  padding-right: 24px;
+  border-right: 1px solid var(--border);
+  margin-right: 24px;
+}
+.impact-item:last-child { border-right: none; margin-right: 0; }
+
+.impact-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--pm-coral);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.impact-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* Hero Right */
+.hero-right {
+  background: var(--pm-blush);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 50px;
+  position: relative;
+  overflow: hidden;
+  gap: 24px;
+}
+
+.hero-right::before {
+  content: 'DATA';
+  font-family: 'Playfair Display', serif;
+  font-size: 14rem;
+  font-weight: 900;
+  color: rgba(232,71,76,0.04);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+
+/* Poshmark-style listing cards */
+.listing-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 380px;
+  animation: fadeSlideUp 0.7s 0.2s ease both;
+}
+
+.listing-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  border: 1px solid rgba(232,71,76,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: none;
+}
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(232,71,76,0.15);
+}
+
+.listing-icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.listing-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.listing-sub {
+  font-size: 0.62rem;
+  color: var(--silver);
+  letter-spacing: 0.05em;
+}
+
+.listing-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--pm-pink);
+  color: var(--pm-coral);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+/* Profile pill */
+.profile-pill {
+  background: white;
+  border-radius: 100px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  width: 100%;
+  max-width: 380px;
+  animation: fadeSlideUp 0.7s 0.1s ease both;
+}
+.profile-avatar {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--pm-coral), #FF9A9E);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.profile-text-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.profile-text-role {
+  font-size: 0.65rem;
+  color: var(--slate);
+}
+.profile-verified {
+  margin-left: auto;
+  background: var(--pm-coral);
+  color: white;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== SECTIONS ====== */
+section { position: relative; padding: 96px 60px; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pm-coral);
+  margin-bottom: 14px;
+}
+.section-label::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--pm-coral);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 56px;
+  line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--pm-coral); }
+
+/* ====== SKILLS ====== */
+.skills-section { background: var(--warm-white); }
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.skills-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--graphite);
+  position: sticky;
+  top: 100px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.skill-cell {
+  background: var(--warm-white);
+  padding: 28px;
+  transition: background 0.2s;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.5s, background 0.2s;
+}
+.skill-cell.visible { opacity: 1; transform: translateY(0); }
+.skill-cell:hover { background: var(--pm-blush); }
+
+.skill-cell-icon {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  display: block;
+}
+.skill-cell-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.skill-cell-desc {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--slate);
+  margin-bottom: 14px;
+}
+.skill-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.skill-pill {
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--pm-pink);
+  color: var(--pm-coral-dark);
+  border: 1px solid rgba(232,71,76,0.15);
+}
+
+/* ====== EXPERIENCE ====== */
+.experience-section { background: var(--cream); }
+
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.exp-item:first-child { border-top: 1px solid var(--border); }
+.exp-item.visible { opacity: 1; transform: translateY(0); }
+
+.exp-meta { padding-top: 4px; }
+.exp-date {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pm-coral);
+  margin-bottom: 8px;
+}
+.exp-company-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.exp-location {
+  font-size: 0.7rem;
+  color: var(--silver);
+}
+
+.exp-content {}
+.exp-role-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.exp-bullets li {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--graphite);
+  padding-left: 18px;
+  position: relative;
+}
+.exp-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px;
+  width: 6px; height: 1px;
+  background: var(--pm-coral);
+}
+
+.exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.exp-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border-strong);
+  color: var(--slate);
+  transition: all 0.2s;
+}
+.exp-tag:hover { border-color: var(--pm-coral); color: var(--pm-coral); background: var(--pm-pink); }
+
+/* ====== PROJECTS ====== */
+.projects-section { background: var(--warm-white); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px;
+  background: var(--warm-white);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  cursor: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s, transform 0.5s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pm-coral), #FF9A9E);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.project-card.visible { opacity: 1; transform: translateY(0); }
+.project-card:hover {
+  border-color: rgba(232,71,76,0.2);
+  box-shadow: 0 8px 40px rgba(232,71,76,0.08);
+  transform: translateY(-4px);
+}
+.project-card:hover::before { transform: scaleX(1); }
+
+.project-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(232,71,76,0.08);
+  line-height: 1;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.project-card:hover .project-number { color: rgba(232,71,76,0.15); }
+
+.project-title-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.project-desc-text {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--slate);
+  margin-bottom: 20px;
+}
+.project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ====== EDUCATION ====== */
+.education-section { background: var(--cream); }
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.edu-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 4px;
+  transition: border-color 0.2s, transform 0.2s;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s, border-color 0.2s;
+}
+.edu-card.visible { opacity: 1; transform: translateY(0); }
+.edu-card:hover { border-color: rgba(232,71,76,0.3); transform: translateY(-3px); }
+
+.edu-icon-wrap {
+  width: 40px; height: 40px;
+  background: var(--pm-pink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+.edu-year {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--pm-coral);
+  margin-bottom: 6px;
+}
+.edu-degree-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.edu-school-name {
+  font-size: 0.72rem;
+  color: var(--slate);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.edu-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.badge-coral { background: var(--pm-pink); color: var(--pm-coral); }
+.badge-green { background: rgba(52,168,83,0.1); color: var(--accent-green); }
+.badge-gold { background: rgba(201,150,90,0.1); color: var(--accent-gold); }
+
+/* ====== CONTACT ====== */
+.contact-section {
+  background: var(--charcoal);
+  color: white;
+  text-align: center;
+  padding: 100px 60px;
+}
+
+.contact-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+}
+
+.contact-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.contact-headline em { font-style: italic; color: var(--pm-coral-light); }
+
+.contact-sub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 48px;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  color: white;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.contact-btn:hover {
+  background: var(--pm-coral);
+  border-color: var(--pm-coral);
+  transform: translateY(-2px);
+}
+
+.contact-divider {
+  width: 1px; height: 40px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 8px;
+}
+
+.footer-note {
+  margin-top: 60px;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Divider ornament */
+.ornament {
+  text-align: center;
+  color: var(--border-strong);
+  font-size: 1.2rem;
+  letter-spacing: 0.4em;
+  margin: -20px 0 40px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { min-height: 400px; }
+  section { padding: 60px 24px; }
+  .skills-layout { grid-template-columns: 1fr; }
+  .skills-intro { position: static; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .hero-left { padding: 80px 24px 60px; }
+  .hero-right { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Marquee Strip -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Sr. Data Analyst</span><span class="dot">✦</span>
+    <span>SQL · Python · Power BI · Tableau</span><span class="dot">✦</span>
+    <span>A/B Testing · Cohort Analysis</span><span class="dot">✦</span>
+    <span>ETL Pipelines · Behavioral Analytics</span><span class="dot">✦</span>
+    <span>Marketplace Data · Engagement Metrics</span><span class="dot">✦</span>
+    <span>Shalaka Gaidhani · Open to Opportunities</span><span class="dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span>Sr. Data Analyst</span><span class="dot">✦</span>
+    <span>SQL · Python · Power BI · Tableau</span><span class="dot">✦</span>
+    <span>A/B Testing · Cohort Analysis</span><span class="dot">✦</span>
+    <span>ETL Pipelines · Behavioral Analytics</span><span class="dot">✦</span>
+    <span>Marketplace Data · Engagement Metrics</span><span class="dot">✦</span>
+    <span>Shalaka Gaidhani · Open to Opportunities</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Shalaka <em>Gaidhani</em></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Sr. Data Analyst · Available Now</div>
+    <h1 class="hero-name">Shalaka</h1>
+    <div class="hero-name-italic">Gaidhani</div>
+    <p class="hero-desc">
+      I sit close to the product and ask — <em>why are users behaving this way?</em> From building SQL pipelines to running A/B tests to designing executive dashboards, I turn behavioral data into decisions that move the needle on engagement, retention, and marketplace health.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-filled">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-impact">
+      <div class="impact-item">
+        <span class="impact-num" data-target="50">0</span>
+        <span class="impact-label">% Manual Effort Reduced</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-num" data-target="15">0</span>
+        <span class="impact-label">% Reporting Efficiency Gained</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-num" data-target="3">0</span>
+        <span class="impact-label">Industries Served</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Profile Pill -->
+    <div class="profile-pill">
+      <div class="profile-avatar">SG</div>
+      <div>
+        <div class="profile-text-name">Shalaka Gaidhani</div>
+        <div class="profile-text-role">Sr. Data Analyst · San Jose, CA</div>
+      </div>
+      <div class="profile-verified">Available</div>
+    </div>
+
+    <!-- Listing Cards -->
+    <div class="listing-cards">
+      <div class="listing-card">
+        <span class="listing-icon">⚡</span>
+        <div class="listing-title">ETL Pipeline Design</div>
+        <div class="listing-sub">Multi-source · Automated</div>
+        <div class="listing-tag">Expert</div>
+      </div>
+      <div class="listing-card">
+        <span class="listing-icon">🧪</span>
+        <div class="listing-title">A/B Testing & Cohorts</div>
+        <div class="listing-sub">Design · Analysis · Lift</div>
+        <div class="listing-tag">Expert</div>
+      </div>
+      <div class="listing-card">
+        <span class="listing-icon">📊</span>
+        <div class="listing-title">BI Dashboards</div>
+        <div class="listing-sub">Power BI · Tableau · DAX</div>
+        <div class="listing-tag">Expert</div>
+      </div>
+      <div class="listing-card">
+        <span class="listing-icon">🔍</span>
+        <div class="listing-title">Behavioral Analytics</div>
+        <div class="listing-sub">Funnels · Retention · GMV</div>
+        <div class="listing-tag">Expert</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="reveal">
+    <div class="section-label">Skill Set</div>
+    <div class="section-title">What I <em>Bring</em> to the Table</div>
+  </div>
+  <div class="skills-layout">
+    <div class="skills-intro reveal" style="transition-delay:0.1s">
+      "Data is only valuable when it moves people to act. I build the pipelines, dashboards, and analyses that make that happen — from raw SQL to executive storytelling."
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell reveal">
+        <span class="skill-cell-icon">⚙️</span>
+        <div class="skill-cell-name">Programming & Data Manipulation</div>
+        <p class="skill-cell-desc">Advanced SQL with window functions, joins, and aggregations. Python for statistical analysis and data modeling workflows.</p>
+        <div class="skill-pills">
+          <span class="skill-pill">SQL</span><span class="skill-pill">Python</span><span class="skill-pill">Pandas</span><span class="skill-pill">Window Functions</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal" style="transition-delay:0.08s">
+        <span class="skill-cell-icon">🧪</span>
+        <div class="skill-cell-name">Experimentation & Statistics</div>
+        <p class="skill-cell-desc">A/B testing design, hypothesis testing, cohort analysis, segmentation, anomaly detection, and variance analysis.</p>
+        <div class="skill-pills">
+          <span class="skill-pill">A/B Testing</span><span class="skill-pill">Cohort Analysis</span><span class="skill-pill">Segmentation</span><span class="skill-pill">Anomaly Detection</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal" style="transition-delay:0.16s">
+        <span class="skill-cell-icon">🛍️</span>
+        <div class="skill-cell-name">Product & Behavioral Analytics</div>
+        <p class="skill-cell-desc">Engagement analysis, retention metrics, funnel analysis, user segmentation — tuned for marketplace and consumer product environments.</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Funnel Analysis</span><span class="skill-pill">Retention</span><span class="skill-pill">Engagement</span><span class="skill-pill">User Journeys</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal" style="transition-delay:0.24s">
+        <span class="skill-cell-icon">🔧</span>
+        <div class="skill-cell-name">Data Engineering & ETL</div>
+        <p class="skill-cell-desc">End-to-end pipeline development, multi-source integration, data validation, reconciliation, and source-of-truth reporting.</p>
+        <div class="skill-pills">
+          <span class="skill-pill">ETL Pipelines</span><span class="skill-pill">Transformation</span><span class="skill-pill">Reconciliation</span><span class="skill-pill">Validation</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal" style="transition-delay:0.32s">
+        <span class="skill-cell-icon">📈</span>
+        <div class="skill-cell-name">Business Intelligence & Visualization</div>
+        <p class="skill-cell-desc">Power BI (DAX, dataflows), Tableau, executive dashboards. Turning complex data into clear, actionable visuals.</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Power BI</span><span class="skill-pill">Tableau</span><span class="skill-pill">DAX</span><span class="skill-pill">Dataflows</span>
+        </div>
+      </div>
+      <div class="skill-cell reveal" style="transition-delay:0.4s">
+        <span class="skill-cell-icon">🤝</span>
+        <div class="skill-cell-name">Cross-Functional Collaboration</div>
+        <p class="skill-cell-desc">Partnering with Product, Finance, and Operations to translate ambiguous questions into structured analytical solutions.</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Stakeholder Mgmt</span><span class="skill-pill">Data Storytelling</span><span class="skill-pill">Leadership Reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience-section">
+  <div class="reveal">
+    <div class="section-label">Career</div>
+    <div class="section-title">Where I've <em>Made an Impact</em></div>
+  </div>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Sep 2024 — Present</div>
+        <div class="exp-company-name">Realogic Works LLC</div>
+        <div class="exp-location">Sunnyvale, CA</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role-title">Statistical Data Scientist & Analyst</div>
+        <ul class="exp-bullets">
+          <li>Designed SQL-based ETL pipelines to extract, transform, and standardize multi-source enterprise datasets into automated Power BI dashboards for Gainwell Technologies.</li>
+          <li>Analyzed high-volume transactional and behavioral datasets to identify performance trends, outliers, and operational risk indicators.</li>
+          <li>Automated recurring reporting pipelines — reducing manual effort by 50% and improving data freshness for leadership decision-making.</li>
+          <li>Conducted statistical variance and trend analyses resulting in 15% efficiency gains across reporting workflows.</li>
+          <li>Developed executive-ready dashboards and analytical summaries used in operational reviews with Gainwell senior leadership.</li>
+          <li>Authored documentation on metric definitions, calculation methodologies, and reporting standards for cross-functional alignment.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">ETL</span>
+          <span class="exp-tag">Statistical Analysis</span>
+          <span class="exp-tag">DAX</span>
+          <span class="exp-tag">Stakeholder Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item" style="transition-delay:0.15s">
+      <div class="exp-meta">
+        <div class="exp-date">Nov 2019 — Aug 2022</div>
+        <div class="exp-company-name">Vibrent Digital Health Solutions</div>
+        <div class="exp-location">Pune, India</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role-title">Sr. Data Analyst</div>
+        <ul class="exp-bullets">
+          <li>Integrated high-dimensional survey (Qualtrics), clinical (EMR), and participation datasets to analyze behavioral engagement trends for NIH-supported COVID-19 initiatives.</li>
+          <li>Conducted geographic and temporal cohort analyses to identify participation clustering patterns and improve operational resource allocation.</li>
+          <li>Designed Tableau dashboards tracking engagement metrics, throughput, and utilization trends to inform strategic planning decisions.</li>
+          <li>Applied statistical benchmarking and segmentation to uncover performance gaps and recommend data-driven improvements.</li>
+          <li>Performed rigorous data validation and QA checks ensuring high-integrity reporting under HIPAA-compliant frameworks.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Tableau</span>
+          <span class="exp-tag">Cohort Analysis</span>
+          <span class="exp-tag">Behavioral Analytics</span>
+          <span class="exp-tag">HIPAA</span>
+          <span class="exp-tag">Segmentation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item" style="transition-delay:0.3s">
+      <div class="exp-meta">
+        <div class="exp-date">Oct 2015 — Oct 2019</div>
+        <div class="exp-company-name">Winjit Technologies</div>
+        <div class="exp-location">India</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role-title">Data Analyst</div>
+        <ul class="exp-bullets">
+          <li>Developed SQL-driven ETL workflows to transform high-volume banking transaction datasets into production-ready reporting layers.</li>
+          <li>Built Power BI dashboards tracking financial metrics, transaction throughput, and performance variance across enterprise systems.</li>
+          <li>Conducted anomaly detection and behavioral pattern analysis to identify revenue reporting discrepancies.</li>
+          <li>Supported clients including SIDBI, Mauritius Bank, Sony Entertainment, and TIPS Music — analyzing digital engagement and revenue trends to optimize outcomes.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">Anomaly Detection</span>
+          <span class="exp-tag">Financial Analytics</span>
+          <span class="exp-tag">ETL</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="reveal">
+    <div class="section-label">Selected Work</div>
+    <div class="section-title">Projects That <em>Delivered</em></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <div class="project-title-text">Automated Enterprise Reporting Engine</div>
+      <p class="project-desc-text">Built end-to-end SQL + Power BI pipeline for Gainwell Technologies — automating ETL across multi-source enterprise datasets. Eliminated manual effort by 50% and ensured daily data freshness for executive decision-making.</p>
+      <div class="project-tech">
+        <span class="skill-pill">SQL</span><span class="skill-pill">Power BI</span><span class="skill-pill">ETL Automation</span><span class="skill-pill">DAX</span>
+      </div>
+    </div>
+    <div class="project-card" style="transition-delay:0.1s">
+      <div class="project-number">02</div>
+      <div class="project-title-text">NIH Behavioral Engagement Analytics</div>
+      <p class="project-desc-text">Integrated Qualtrics survey, clinical EMR, and participation data for NIH COVID-19 programs. Geographic and temporal cohort analysis surfaced participation clustering patterns that improved operational resource allocation.</p>
+      <div class="project-tech">
+        <span class="skill-pill">Python</span><span class="skill-pill">Tableau</span><span class="skill-pill">Cohort Analysis</span><span class="skill-pill">HIPAA</span>
+      </div>
+    </div>
+    <div class="project-card" style="transition-delay:0.2s">
+      <div class="project-number">03</div>
+      <div class="project-title-text">Banking Transaction Anomaly Detection</div>
+      <p class="project-desc-text">Developed anomaly detection on high-volume transaction data for SIDBI and Mauritius Bank. Root cause investigations strengthened compliance reporting integrity and flagged revenue discrepancies before escalation.</p>
+      <div class="project-tech">
+        <span class="skill-pill">SQL</span><span class="skill-pill">Statistical Analysis</span><span class="skill-pill">Power BI</span><span class="skill-pill">Compliance</span>
+      </div>
+    </div>
+    <div class="project-card" style="transition-delay:0.3s">
+      <div class="project-number">04</div>
+      <div class="project-title-text">Word-Based NLP Extraction Research</div>
+      <p class="project-desc-text">Peer-reviewed publication on supervised and unsupervised NLP extraction models in the International Journal of Advanced Research in Computer Science (2015, Vol 6, Issue 8). Bridges classical ML with real-world text processing.</p>
+      <div class="project-tech">
+        <span class="skill-pill">NLP</span><span class="skill-pill">Machine Learning</span><span class="skill-pill">Published Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="education-section">
+  <div class="reveal">
+    <div class="section-label">Education & Certifications</div>
+    <div class="section-title">The <em>Foundation</em></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-icon-wrap">🎓</div>
+      <div class="edu-year">2022 — 2024</div>
+      <div class="edu-degree-name">M.S. Data Science</div>
+      <div class="edu-school-name">Michigan Technological University · Houghton, US</div>
+      <span class="edu-badge badge-coral">GPA 3.7 / 4.0</span>
+    </div>
+    <div class="edu-card" style="transition-delay:0.08s">
+      <div class="edu-icon-wrap">💻</div>
+      <div class="edu-year">2014 — 2016</div>
+      <div class="edu-degree-name">M.S. Computer Science</div>
+      <div class="edu-school-name">University of Pune · Pune, India</div>
+      <span class="edu-badge badge-coral">GPA 3.6 / 4.0</span>
+    </div>
+    <div class="edu-card" style="transition-delay:0.16s">
+      <div class="edu-icon-wrap">📐</div>
+      <div class="edu-year">April 2024</div>
+      <div class="edu-degree-name">Mathematical & Statistical Sciences</div>
+      <div class="edu-school-name">Certification · Quantitative Methods</div>
+      <span class="edu-badge badge-green">Certified</span>
+    </div>
+    <div class="edu-card" style="transition-delay:0.24s">
+      <div class="edu-icon-wrap">📊</div>
+      <div class="edu-year">Google</div>
+      <div class="edu-degree-name">Advanced Google Analytics</div>
+      <div class="edu-school-name">Ads Monetization · Performance Analysis · Google Groups</div>
+      <span class="edu-badge badge-green">Certified</span>
+    </div>
+    <div class="edu-card" style="transition-delay:0.32s">
+      <div class="edu-icon-wrap">📖</div>
+      <div class="edu-year">2015</div>
+      <div class="edu-degree-name">Peer-Reviewed Publication</div>
+      <div class="edu-school-name">Int'l Journal of Advanced Research in CS · Vol 6, Issue 8</div>
+      <span class="edu-badge badge-gold">Published</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-eyebrow reveal">Open to Opportunities</div>
+  <h2 class="contact-headline reveal">
+    Let's Build Something<br><em>Worth Wearing.</em>
+  </h2>
+  <p class="contact-sub reveal">Excited to bring an experimentation mindset and behavioral analytics depth to Poshmark's data team.</p>
+  <div class="contact-row reveal">
+    <a href="mailto:shalakagnine9@gmail.com" class="contact-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      shalakagnine9@gmail.com
+    </a>
+    <a href="tel:+14087310352" class="contact-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +1 (408) 731-0352
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn Profile
+    </a>
+  </div>
+  <div class="footer-note">Shalaka Gaidhani · Sr. Data Analyst Portfolio · 2025</div>
+</section>
+
+<script>
+// ---- Cursor ----
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * 0.13;
+  ry += (my - ry) * 0.13;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a, button, .listing-card, .skill-cell, .project-card, .exp-tag').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '18px';
+    cursor.style.height = '18px';
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+    ring.style.opacity = '0.8';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    ring.style.width = '38px';
+    ring.style.height = '38px';
+    ring.style.opacity = '0.5';
+  });
+});
+
+// ---- Scroll reveal ----
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .skill-cell, .exp-item, .project-card, .edu-card').forEach(el => observer.observe(el));
+
+// ---- Animated counters ----
+function countUp(el, target) {
+  let n = 0;
+  const step = target / 55;
+  const t = setInterval(() => {
+    n += step;
+    if (n >= target) { n = target; clearInterval(t); }
+    el.textContent = Math.floor(n);
+  }, 18);
+}
+
+const impactObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-target]').forEach(el => countUp(el, +el.dataset.target));
+      impactObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const heroImpact = document.querySelector('.hero-impact');
+if (heroImpact) impactObs.observe(heroImpact);
+</script>
+</body>
+</html>
